@@ -1,9 +1,9 @@
 import Foundation
 
 public struct DomainSslLookupResponseSslCertificatesItemExtensions: Codable, Hashable, Sendable {
-    public let authorityKeyIdentifier: String
-    public let subjectKeyIdentifier: String
-    public let keyUsages: [String]
+    public let authorityKeyIdentifier: String?
+    public let subjectKeyIdentifier: String?
+    public let keyUsages: [String]?
     public let extendedKeyUsages: [String]?
     public let crlDistributionPoints: [String]?
     public let authorityInfoAccess: DomainSslLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess?
@@ -13,9 +13,9 @@ public struct DomainSslLookupResponseSslCertificatesItemExtensions: Codable, Has
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        authorityKeyIdentifier: String,
-        subjectKeyIdentifier: String,
-        keyUsages: [String],
+        authorityKeyIdentifier: String? = nil,
+        subjectKeyIdentifier: String? = nil,
+        keyUsages: [String]? = nil,
         extendedKeyUsages: [String]? = nil,
         crlDistributionPoints: [String]? = nil,
         authorityInfoAccess: DomainSslLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess? = nil,
@@ -36,9 +36,9 @@ public struct DomainSslLookupResponseSslCertificatesItemExtensions: Codable, Has
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authorityKeyIdentifier = try container.decode(String.self, forKey: .authorityKeyIdentifier)
-        self.subjectKeyIdentifier = try container.decode(String.self, forKey: .subjectKeyIdentifier)
-        self.keyUsages = try container.decode([String].self, forKey: .keyUsages)
+        self.authorityKeyIdentifier = try container.decodeIfPresent(String.self, forKey: .authorityKeyIdentifier)
+        self.subjectKeyIdentifier = try container.decodeIfPresent(String.self, forKey: .subjectKeyIdentifier)
+        self.keyUsages = try container.decodeIfPresent([String].self, forKey: .keyUsages)
         self.extendedKeyUsages = try container.decodeIfPresent([String].self, forKey: .extendedKeyUsages)
         self.crlDistributionPoints = try container.decodeIfPresent([String].self, forKey: .crlDistributionPoints)
         self.authorityInfoAccess = try container.decodeIfPresent(DomainSslLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess.self, forKey: .authorityInfoAccess)
@@ -50,9 +50,9 @@ public struct DomainSslLookupResponseSslCertificatesItemExtensions: Codable, Has
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.authorityKeyIdentifier, forKey: .authorityKeyIdentifier)
-        try container.encode(self.subjectKeyIdentifier, forKey: .subjectKeyIdentifier)
-        try container.encode(self.keyUsages, forKey: .keyUsages)
+        try container.encodeIfPresent(self.authorityKeyIdentifier, forKey: .authorityKeyIdentifier)
+        try container.encodeIfPresent(self.subjectKeyIdentifier, forKey: .subjectKeyIdentifier)
+        try container.encodeIfPresent(self.keyUsages, forKey: .keyUsages)
         try container.encodeIfPresent(self.extendedKeyUsages, forKey: .extendedKeyUsages)
         try container.encodeIfPresent(self.crlDistributionPoints, forKey: .crlDistributionPoints)
         try container.encodeIfPresent(self.authorityInfoAccess, forKey: .authorityInfoAccess)

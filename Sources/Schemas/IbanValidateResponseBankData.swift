@@ -11,7 +11,7 @@ public struct IbanValidateResponseBankData: Codable, Hashable, Sendable {
     /// Branch code extracted from IBAN for some countries.
     public let branchCode: String?
     /// Country name extracted from IBAN.
-    public let country: String
+    public let country: String?
     /// Alpha-2 standard country code extracted from IBAN.
     public let countryIso2: String
     /// City / branch name for respective bank extracted from IBAN for some countries.
@@ -21,7 +21,7 @@ public struct IbanValidateResponseBankData: Codable, Hashable, Sendable {
     /// Account number extracted from IBAN
     public let account: String?
     /// Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)
-    public let sepa: Bool
+    public let sepa: Bool?
     /// Name of the branch or office. Null when not resolvable.
     public let branchName: Nullable<String>?
     /// Type of institution: "FIIN" (financial institution) or "NFIN" (non-financial institution). Null when not resolvable.
@@ -36,12 +36,12 @@ public struct IbanValidateResponseBankData: Codable, Hashable, Sendable {
         bank: String? = nil,
         bankCode: String? = nil,
         branchCode: String? = nil,
-        country: String,
+        country: String? = nil,
         countryIso2: String,
         city: String? = nil,
         address: String? = nil,
         account: String? = nil,
-        sepa: Bool,
+        sepa: Bool? = nil,
         branchName: Nullable<String>? = nil,
         institType: Nullable<String>? = nil,
         postalCode: Nullable<String>? = nil,
@@ -69,12 +69,12 @@ public struct IbanValidateResponseBankData: Codable, Hashable, Sendable {
         self.bank = try container.decodeIfPresent(String.self, forKey: .bank)
         self.bankCode = try container.decodeIfPresent(String.self, forKey: .bankCode)
         self.branchCode = try container.decodeIfPresent(String.self, forKey: .branchCode)
-        self.country = try container.decode(String.self, forKey: .country)
+        self.country = try container.decodeIfPresent(String.self, forKey: .country)
         self.countryIso2 = try container.decode(String.self, forKey: .countryIso2)
         self.city = try container.decodeIfPresent(String.self, forKey: .city)
         self.address = try container.decodeIfPresent(String.self, forKey: .address)
         self.account = try container.decodeIfPresent(String.self, forKey: .account)
-        self.sepa = try container.decode(Bool.self, forKey: .sepa)
+        self.sepa = try container.decodeIfPresent(Bool.self, forKey: .sepa)
         self.branchName = try container.decodeNullableIfPresent(String.self, forKey: .branchName)
         self.institType = try container.decodeNullableIfPresent(String.self, forKey: .institType)
         self.postalCode = try container.decodeNullableIfPresent(String.self, forKey: .postalCode)
@@ -88,12 +88,12 @@ public struct IbanValidateResponseBankData: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.bank, forKey: .bank)
         try container.encodeIfPresent(self.bankCode, forKey: .bankCode)
         try container.encodeIfPresent(self.branchCode, forKey: .branchCode)
-        try container.encode(self.country, forKey: .country)
+        try container.encodeIfPresent(self.country, forKey: .country)
         try container.encode(self.countryIso2, forKey: .countryIso2)
         try container.encodeIfPresent(self.city, forKey: .city)
         try container.encodeIfPresent(self.address, forKey: .address)
         try container.encodeIfPresent(self.account, forKey: .account)
-        try container.encode(self.sepa, forKey: .sepa)
+        try container.encodeIfPresent(self.sepa, forKey: .sepa)
         try container.encodeNullableIfPresent(self.branchName, forKey: .branchName)
         try container.encodeNullableIfPresent(self.institType, forKey: .institType)
         try container.encodeNullableIfPresent(self.postalCode, forKey: .postalCode)

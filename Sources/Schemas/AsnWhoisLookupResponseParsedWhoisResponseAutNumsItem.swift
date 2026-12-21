@@ -2,16 +2,16 @@ import Foundation
 
 public struct AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem: Codable, Hashable, Sendable {
     public let autNum: String
-    public let asHandle: String
-    public let asName: String
+    public let asHandle: String?
+    public let asName: String?
     public let techContacts: [String]
-    public let abuseContacts: [String]
-    public let dateCreated: CalendarDate
-    public let dateUpdated: CalendarDate
+    public let abuseContacts: [String]?
+    public let dateCreated: CalendarDate?
+    public let dateUpdated: CalendarDate?
     public let source: String
-    public let description: String?
+    public let description: [String]?
     public let country: String?
-    public let status: [String]?
+    public let status: String?
     public let memberOf: [String]?
     public let importVia: [String]?
     public let `import`: [String]?
@@ -29,16 +29,16 @@ public struct AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem: Codable, Has
 
     public init(
         autNum: String,
-        asHandle: String,
-        asName: String,
+        asHandle: String? = nil,
+        asName: String? = nil,
         techContacts: [String],
-        abuseContacts: [String],
-        dateCreated: CalendarDate,
-        dateUpdated: CalendarDate,
+        abuseContacts: [String]? = nil,
+        dateCreated: CalendarDate? = nil,
+        dateUpdated: CalendarDate? = nil,
         source: String,
-        description: String? = nil,
+        description: [String]? = nil,
         country: String? = nil,
-        status: [String]? = nil,
+        status: String? = nil,
         memberOf: [String]? = nil,
         importVia: [String]? = nil,
         import: [String]? = nil,
@@ -82,16 +82,16 @@ public struct AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem: Codable, Has
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.autNum = try container.decode(String.self, forKey: .autNum)
-        self.asHandle = try container.decode(String.self, forKey: .asHandle)
-        self.asName = try container.decode(String.self, forKey: .asName)
+        self.asHandle = try container.decodeIfPresent(String.self, forKey: .asHandle)
+        self.asName = try container.decodeIfPresent(String.self, forKey: .asName)
         self.techContacts = try container.decode([String].self, forKey: .techContacts)
-        self.abuseContacts = try container.decode([String].self, forKey: .abuseContacts)
-        self.dateCreated = try container.decode(CalendarDate.self, forKey: .dateCreated)
-        self.dateUpdated = try container.decode(CalendarDate.self, forKey: .dateUpdated)
+        self.abuseContacts = try container.decodeIfPresent([String].self, forKey: .abuseContacts)
+        self.dateCreated = try container.decodeIfPresent(CalendarDate.self, forKey: .dateCreated)
+        self.dateUpdated = try container.decodeIfPresent(CalendarDate.self, forKey: .dateUpdated)
         self.source = try container.decode(String.self, forKey: .source)
-        self.description = try container.decodeIfPresent(String.self, forKey: .description)
+        self.description = try container.decodeIfPresent([String].self, forKey: .description)
         self.country = try container.decodeIfPresent(String.self, forKey: .country)
-        self.status = try container.decodeIfPresent([String].self, forKey: .status)
+        self.status = try container.decodeIfPresent(String.self, forKey: .status)
         self.memberOf = try container.decodeIfPresent([String].self, forKey: .memberOf)
         self.importVia = try container.decodeIfPresent([String].self, forKey: .importVia)
         self.import = try container.decodeIfPresent([String].self, forKey: .import)
@@ -111,12 +111,12 @@ public struct AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem: Codable, Has
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.autNum, forKey: .autNum)
-        try container.encode(self.asHandle, forKey: .asHandle)
-        try container.encode(self.asName, forKey: .asName)
+        try container.encodeIfPresent(self.asHandle, forKey: .asHandle)
+        try container.encodeIfPresent(self.asName, forKey: .asName)
         try container.encode(self.techContacts, forKey: .techContacts)
-        try container.encode(self.abuseContacts, forKey: .abuseContacts)
-        try container.encode(self.dateCreated, forKey: .dateCreated)
-        try container.encode(self.dateUpdated, forKey: .dateUpdated)
+        try container.encodeIfPresent(self.abuseContacts, forKey: .abuseContacts)
+        try container.encodeIfPresent(self.dateCreated, forKey: .dateCreated)
+        try container.encodeIfPresent(self.dateUpdated, forKey: .dateUpdated)
         try container.encode(self.source, forKey: .source)
         try container.encodeIfPresent(self.description, forKey: .description)
         try container.encodeIfPresent(self.country, forKey: .country)

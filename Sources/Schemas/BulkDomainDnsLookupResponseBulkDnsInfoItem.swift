@@ -11,7 +11,7 @@ public struct BulkDomainDnsLookupResponseBulkDnsInfoItem: Codable, Hashable, Sen
     public let domainRegistered: Bool?
     /// Queried IP address, present when this result is for reverse DNS (PTR) enrichment instead of a domain name.
     public let ipAddress: String?
-    public let dnsTypes: BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes
+    public let dnsTypes: BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes?
     /// List of DNS records, each based on its type.
     public let dnsRecords: [BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItem]
     /// Additional properties that are not explicitly defined in the schema
@@ -23,7 +23,7 @@ public struct BulkDomainDnsLookupResponseBulkDnsInfoItem: Codable, Hashable, Sen
         domainName: String? = nil,
         domainRegistered: Bool? = nil,
         ipAddress: String? = nil,
-        dnsTypes: BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes,
+        dnsTypes: BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes? = nil,
         dnsRecords: [BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItem],
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -44,7 +44,7 @@ public struct BulkDomainDnsLookupResponseBulkDnsInfoItem: Codable, Hashable, Sen
         self.domainName = try container.decodeIfPresent(String.self, forKey: .domainName)
         self.domainRegistered = try container.decodeIfPresent(Bool.self, forKey: .domainRegistered)
         self.ipAddress = try container.decodeIfPresent(String.self, forKey: .ipAddress)
-        self.dnsTypes = try container.decode(BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes.self, forKey: .dnsTypes)
+        self.dnsTypes = try container.decodeIfPresent(BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes.self, forKey: .dnsTypes)
         self.dnsRecords = try container.decode([BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItem].self, forKey: .dnsRecords)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -57,7 +57,7 @@ public struct BulkDomainDnsLookupResponseBulkDnsInfoItem: Codable, Hashable, Sen
         try container.encodeIfPresent(self.domainName, forKey: .domainName)
         try container.encodeIfPresent(self.domainRegistered, forKey: .domainRegistered)
         try container.encodeIfPresent(self.ipAddress, forKey: .ipAddress)
-        try container.encode(self.dnsTypes, forKey: .dnsTypes)
+        try container.encodeIfPresent(self.dnsTypes, forKey: .dnsTypes)
         try container.encode(self.dnsRecords, forKey: .dnsRecords)
     }
 

@@ -8,8 +8,8 @@ public struct EmailValidateResponse: Codable, Hashable, Sendable {
     public let validEmail: EmailValidateResponseValidEmail
     public let validSyntax: Bool
     public let domain: EmailValidateResponseDomain
-    public let account: EmailValidateResponseAccount
-    public let dns: EmailValidateResponseDns
+    public let account: EmailValidateResponseAccount?
+    public let dns: EmailValidateResponseDns?
     public let ip: String?
     public let address: EmailValidateResponseAddress?
     /// Additional properties that are not explicitly defined in the schema
@@ -23,8 +23,8 @@ public struct EmailValidateResponse: Codable, Hashable, Sendable {
         validEmail: EmailValidateResponseValidEmail,
         validSyntax: Bool,
         domain: EmailValidateResponseDomain,
-        account: EmailValidateResponseAccount,
-        dns: EmailValidateResponseDns,
+        account: EmailValidateResponseAccount? = nil,
+        dns: EmailValidateResponseDns? = nil,
         ip: String? = nil,
         address: EmailValidateResponseAddress? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -52,8 +52,8 @@ public struct EmailValidateResponse: Codable, Hashable, Sendable {
         self.validEmail = try container.decode(EmailValidateResponseValidEmail.self, forKey: .validEmail)
         self.validSyntax = try container.decode(Bool.self, forKey: .validSyntax)
         self.domain = try container.decode(EmailValidateResponseDomain.self, forKey: .domain)
-        self.account = try container.decode(EmailValidateResponseAccount.self, forKey: .account)
-        self.dns = try container.decode(EmailValidateResponseDns.self, forKey: .dns)
+        self.account = try container.decodeIfPresent(EmailValidateResponseAccount.self, forKey: .account)
+        self.dns = try container.decodeIfPresent(EmailValidateResponseDns.self, forKey: .dns)
         self.ip = try container.decodeIfPresent(String.self, forKey: .ip)
         self.address = try container.decodeIfPresent(EmailValidateResponseAddress.self, forKey: .address)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -69,8 +69,8 @@ public struct EmailValidateResponse: Codable, Hashable, Sendable {
         try container.encode(self.validEmail, forKey: .validEmail)
         try container.encode(self.validSyntax, forKey: .validSyntax)
         try container.encode(self.domain, forKey: .domain)
-        try container.encode(self.account, forKey: .account)
-        try container.encode(self.dns, forKey: .dns)
+        try container.encodeIfPresent(self.account, forKey: .account)
+        try container.encodeIfPresent(self.dns, forKey: .dns)
         try container.encodeIfPresent(self.ip, forKey: .ip)
         try container.encodeIfPresent(self.address, forKey: .address)
     }

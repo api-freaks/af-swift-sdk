@@ -2,9 +2,9 @@ import Foundation
 
 public struct EmailValidateResponseDomain: Codable, Hashable, Sendable {
     public let name: String
-    public let disposable: Bool
-    public let spam: Bool
-    public let free: Bool
+    public let disposable: Bool?
+    public let spam: Bool?
+    public let free: Bool?
     public let catchAll: Bool?
     public let validDomain: Bool
     /// Additional properties that are not explicitly defined in the schema
@@ -12,9 +12,9 @@ public struct EmailValidateResponseDomain: Codable, Hashable, Sendable {
 
     public init(
         name: String,
-        disposable: Bool,
-        spam: Bool,
-        free: Bool,
+        disposable: Bool? = nil,
+        spam: Bool? = nil,
+        free: Bool? = nil,
         catchAll: Bool? = nil,
         validDomain: Bool,
         additionalProperties: [String: JSONValue] = .init()
@@ -31,9 +31,9 @@ public struct EmailValidateResponseDomain: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.name = try container.decode(String.self, forKey: .name)
-        self.disposable = try container.decode(Bool.self, forKey: .disposable)
-        self.spam = try container.decode(Bool.self, forKey: .spam)
-        self.free = try container.decode(Bool.self, forKey: .free)
+        self.disposable = try container.decodeIfPresent(Bool.self, forKey: .disposable)
+        self.spam = try container.decodeIfPresent(Bool.self, forKey: .spam)
+        self.free = try container.decodeIfPresent(Bool.self, forKey: .free)
         self.catchAll = try container.decodeIfPresent(Bool.self, forKey: .catchAll)
         self.validDomain = try container.decode(Bool.self, forKey: .validDomain)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -43,9 +43,9 @@ public struct EmailValidateResponseDomain: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.name, forKey: .name)
-        try container.encode(self.disposable, forKey: .disposable)
-        try container.encode(self.spam, forKey: .spam)
-        try container.encode(self.free, forKey: .free)
+        try container.encodeIfPresent(self.disposable, forKey: .disposable)
+        try container.encodeIfPresent(self.spam, forKey: .spam)
+        try container.encodeIfPresent(self.free, forKey: .free)
         try container.encodeIfPresent(self.catchAll, forKey: .catchAll)
         try container.encode(self.validDomain, forKey: .validDomain)
     }

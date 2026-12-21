@@ -8,8 +8,8 @@ public struct BulkEmailValidateResponseEmailResponseItem: Codable, Hashable, Sen
     public let validEmail: BulkEmailValidateResponseEmailResponseItemValidEmail
     public let validSyntax: Bool
     public let domain: BulkEmailValidateResponseEmailResponseItemDomain
-    public let account: BulkEmailValidateResponseEmailResponseItemAccount
-    public let dns: BulkEmailValidateResponseEmailResponseItemDns
+    public let account: BulkEmailValidateResponseEmailResponseItemAccount?
+    public let dns: BulkEmailValidateResponseEmailResponseItemDns?
     public let ip: String?
     public let address: BulkEmailValidateResponseEmailResponseItemAddress?
     /// Additional properties that are not explicitly defined in the schema
@@ -23,8 +23,8 @@ public struct BulkEmailValidateResponseEmailResponseItem: Codable, Hashable, Sen
         validEmail: BulkEmailValidateResponseEmailResponseItemValidEmail,
         validSyntax: Bool,
         domain: BulkEmailValidateResponseEmailResponseItemDomain,
-        account: BulkEmailValidateResponseEmailResponseItemAccount,
-        dns: BulkEmailValidateResponseEmailResponseItemDns,
+        account: BulkEmailValidateResponseEmailResponseItemAccount? = nil,
+        dns: BulkEmailValidateResponseEmailResponseItemDns? = nil,
         ip: String? = nil,
         address: BulkEmailValidateResponseEmailResponseItemAddress? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -52,8 +52,8 @@ public struct BulkEmailValidateResponseEmailResponseItem: Codable, Hashable, Sen
         self.validEmail = try container.decode(BulkEmailValidateResponseEmailResponseItemValidEmail.self, forKey: .validEmail)
         self.validSyntax = try container.decode(Bool.self, forKey: .validSyntax)
         self.domain = try container.decode(BulkEmailValidateResponseEmailResponseItemDomain.self, forKey: .domain)
-        self.account = try container.decode(BulkEmailValidateResponseEmailResponseItemAccount.self, forKey: .account)
-        self.dns = try container.decode(BulkEmailValidateResponseEmailResponseItemDns.self, forKey: .dns)
+        self.account = try container.decodeIfPresent(BulkEmailValidateResponseEmailResponseItemAccount.self, forKey: .account)
+        self.dns = try container.decodeIfPresent(BulkEmailValidateResponseEmailResponseItemDns.self, forKey: .dns)
         self.ip = try container.decodeIfPresent(String.self, forKey: .ip)
         self.address = try container.decodeIfPresent(BulkEmailValidateResponseEmailResponseItemAddress.self, forKey: .address)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -69,8 +69,8 @@ public struct BulkEmailValidateResponseEmailResponseItem: Codable, Hashable, Sen
         try container.encode(self.validEmail, forKey: .validEmail)
         try container.encode(self.validSyntax, forKey: .validSyntax)
         try container.encode(self.domain, forKey: .domain)
-        try container.encode(self.account, forKey: .account)
-        try container.encode(self.dns, forKey: .dns)
+        try container.encodeIfPresent(self.account, forKey: .account)
+        try container.encodeIfPresent(self.dns, forKey: .dns)
         try container.encodeIfPresent(self.ip, forKey: .ip)
         try container.encodeIfPresent(self.address, forKey: .address)
     }

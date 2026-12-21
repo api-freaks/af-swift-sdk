@@ -9,7 +9,7 @@ public struct DomainDnsLookupResponse: Codable, Hashable, Sendable {
     public let domainName: String?
     /// Indicates whether the domain is registered.
     public let domainRegistered: Bool?
-    public let dnsTypes: DomainDnsLookupResponseDnsTypes
+    public let dnsTypes: DomainDnsLookupResponseDnsTypes?
     /// List of DNS records, each based on its type.
     public let dnsRecords: [DomainDnsLookupResponseDnsRecordsItem]
     /// IP address queried (present when ipAddress parameter is used instead of host-name).
@@ -22,7 +22,7 @@ public struct DomainDnsLookupResponse: Codable, Hashable, Sendable {
         queryTime: String,
         domainName: String? = nil,
         domainRegistered: Bool? = nil,
-        dnsTypes: DomainDnsLookupResponseDnsTypes,
+        dnsTypes: DomainDnsLookupResponseDnsTypes? = nil,
         dnsRecords: [DomainDnsLookupResponseDnsRecordsItem],
         ipAddress: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -43,7 +43,7 @@ public struct DomainDnsLookupResponse: Codable, Hashable, Sendable {
         self.queryTime = try container.decode(String.self, forKey: .queryTime)
         self.domainName = try container.decodeIfPresent(String.self, forKey: .domainName)
         self.domainRegistered = try container.decodeIfPresent(Bool.self, forKey: .domainRegistered)
-        self.dnsTypes = try container.decode(DomainDnsLookupResponseDnsTypes.self, forKey: .dnsTypes)
+        self.dnsTypes = try container.decodeIfPresent(DomainDnsLookupResponseDnsTypes.self, forKey: .dnsTypes)
         self.dnsRecords = try container.decode([DomainDnsLookupResponseDnsRecordsItem].self, forKey: .dnsRecords)
         self.ipAddress = try container.decodeIfPresent(String.self, forKey: .ipAddress)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -56,7 +56,7 @@ public struct DomainDnsLookupResponse: Codable, Hashable, Sendable {
         try container.encode(self.queryTime, forKey: .queryTime)
         try container.encodeIfPresent(self.domainName, forKey: .domainName)
         try container.encodeIfPresent(self.domainRegistered, forKey: .domainRegistered)
-        try container.encode(self.dnsTypes, forKey: .dnsTypes)
+        try container.encodeIfPresent(self.dnsTypes, forKey: .dnsTypes)
         try container.encode(self.dnsRecords, forKey: .dnsRecords)
         try container.encodeIfPresent(self.ipAddress, forKey: .ipAddress)
     }

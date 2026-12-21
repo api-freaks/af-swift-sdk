@@ -4,9 +4,9 @@ public struct AsnWhoisLookupResponseParsedWhoisResponse: Codable, Hashable, Send
     public let status: Bool
     public let whoisServer: String
     public let autNums: [AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem]
-    public let organization: AsnWhoisLookupResponseParsedWhoisResponseOrganization
+    public let organization: AsnWhoisLookupResponseParsedWhoisResponseOrganization?
     public let technicalContacts: [AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem]
-    public let abuseContacts: [AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem]
+    public let abuseContacts: [AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem]?
     /// Timestamp when the WHOIS query was executed, in `YYYY-MM-DD HH:mm:ss` format — not ISO 8601 (no `T` separator, no milliseconds, no `Z`).
     public let queryTime: String?
     /// Raw referral WHOIS (rwhois) text, when the registry delegates to a referral server.
@@ -20,9 +20,9 @@ public struct AsnWhoisLookupResponseParsedWhoisResponse: Codable, Hashable, Send
         status: Bool,
         whoisServer: String,
         autNums: [AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem],
-        organization: AsnWhoisLookupResponseParsedWhoisResponseOrganization,
+        organization: AsnWhoisLookupResponseParsedWhoisResponseOrganization? = nil,
         technicalContacts: [AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem],
-        abuseContacts: [AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem],
+        abuseContacts: [AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem]? = nil,
         queryTime: String? = nil,
         rWhoisRawResponse: String? = nil,
         whoisRawResponse: String? = nil,
@@ -45,9 +45,9 @@ public struct AsnWhoisLookupResponseParsedWhoisResponse: Codable, Hashable, Send
         self.status = try container.decode(Bool.self, forKey: .status)
         self.whoisServer = try container.decode(String.self, forKey: .whoisServer)
         self.autNums = try container.decode([AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem].self, forKey: .autNums)
-        self.organization = try container.decode(AsnWhoisLookupResponseParsedWhoisResponseOrganization.self, forKey: .organization)
+        self.organization = try container.decodeIfPresent(AsnWhoisLookupResponseParsedWhoisResponseOrganization.self, forKey: .organization)
         self.technicalContacts = try container.decode([AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem].self, forKey: .technicalContacts)
-        self.abuseContacts = try container.decode([AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem].self, forKey: .abuseContacts)
+        self.abuseContacts = try container.decodeIfPresent([AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem].self, forKey: .abuseContacts)
         self.queryTime = try container.decodeIfPresent(String.self, forKey: .queryTime)
         self.rWhoisRawResponse = try container.decodeIfPresent(String.self, forKey: .rWhoisRawResponse)
         self.whoisRawResponse = try container.decodeIfPresent(String.self, forKey: .whoisRawResponse)
@@ -60,9 +60,9 @@ public struct AsnWhoisLookupResponseParsedWhoisResponse: Codable, Hashable, Send
         try container.encode(self.status, forKey: .status)
         try container.encode(self.whoisServer, forKey: .whoisServer)
         try container.encode(self.autNums, forKey: .autNums)
-        try container.encode(self.organization, forKey: .organization)
+        try container.encodeIfPresent(self.organization, forKey: .organization)
         try container.encode(self.technicalContacts, forKey: .technicalContacts)
-        try container.encode(self.abuseContacts, forKey: .abuseContacts)
+        try container.encodeIfPresent(self.abuseContacts, forKey: .abuseContacts)
         try container.encodeIfPresent(self.queryTime, forKey: .queryTime)
         try container.encodeIfPresent(self.rWhoisRawResponse, forKey: .rWhoisRawResponse)
         try container.encodeIfPresent(self.whoisRawResponse, forKey: .whoisRawResponse)

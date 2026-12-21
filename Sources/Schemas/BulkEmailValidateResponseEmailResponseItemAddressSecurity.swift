@@ -4,8 +4,8 @@ public struct BulkEmailValidateResponseEmailResponseItemAddressSecurity: Codable
     public let threatScore: Double
     public let isTor: Bool
     public let isProxy: Bool
-    public let proxyType: String
-    public let proxyProvider: String
+    public let proxyType: String?
+    public let proxyProvider: String?
     public let isAnonymous: Bool
     public let isKnownAttacker: Bool
     public let isSpam: Bool
@@ -19,8 +19,8 @@ public struct BulkEmailValidateResponseEmailResponseItemAddressSecurity: Codable
         threatScore: Double,
         isTor: Bool,
         isProxy: Bool,
-        proxyType: String,
-        proxyProvider: String,
+        proxyType: String? = nil,
+        proxyProvider: String? = nil,
         isAnonymous: Bool,
         isKnownAttacker: Bool,
         isSpam: Bool,
@@ -48,8 +48,8 @@ public struct BulkEmailValidateResponseEmailResponseItemAddressSecurity: Codable
         self.threatScore = try container.decode(Double.self, forKey: .threatScore)
         self.isTor = try container.decode(Bool.self, forKey: .isTor)
         self.isProxy = try container.decode(Bool.self, forKey: .isProxy)
-        self.proxyType = try container.decode(String.self, forKey: .proxyType)
-        self.proxyProvider = try container.decode(String.self, forKey: .proxyProvider)
+        self.proxyType = try container.decodeIfPresent(String.self, forKey: .proxyType)
+        self.proxyProvider = try container.decodeIfPresent(String.self, forKey: .proxyProvider)
         self.isAnonymous = try container.decode(Bool.self, forKey: .isAnonymous)
         self.isKnownAttacker = try container.decode(Bool.self, forKey: .isKnownAttacker)
         self.isSpam = try container.decode(Bool.self, forKey: .isSpam)
@@ -65,8 +65,8 @@ public struct BulkEmailValidateResponseEmailResponseItemAddressSecurity: Codable
         try container.encode(self.threatScore, forKey: .threatScore)
         try container.encode(self.isTor, forKey: .isTor)
         try container.encode(self.isProxy, forKey: .isProxy)
-        try container.encode(self.proxyType, forKey: .proxyType)
-        try container.encode(self.proxyProvider, forKey: .proxyProvider)
+        try container.encodeIfPresent(self.proxyType, forKey: .proxyType)
+        try container.encodeIfPresent(self.proxyProvider, forKey: .proxyProvider)
         try container.encode(self.isAnonymous, forKey: .isAnonymous)
         try container.encode(self.isKnownAttacker, forKey: .isKnownAttacker)
         try container.encode(self.isSpam, forKey: .isSpam)

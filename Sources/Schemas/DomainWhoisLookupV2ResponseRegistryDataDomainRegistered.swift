@@ -1,8 +1,28 @@
 import Foundation
 
 /// Domain registration status as recorded by the registry.
-public enum DomainWhoisLookupV2ResponseRegistryDataDomainRegistered: String, Codable, Hashable, CaseIterable, Sendable {
-    case yes
-    case no
-    case restricted
+// Patched (fix_swift_open_response_enums.py): was a closed `enum DomainWhoisLookupV2ResponseRegistryDataDomainRegistered: String`, which made decoding fail
+// for any value the API adds later. Values outside `allCases` are kept as-is in `rawValue`.
+public struct DomainWhoisLookupV2ResponseRegistryDataDomainRegistered: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
+    public let rawValue: String
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    public static let yes = DomainWhoisLookupV2ResponseRegistryDataDomainRegistered(rawValue: "yes")
+    public static let no = DomainWhoisLookupV2ResponseRegistryDataDomainRegistered(rawValue: "no")
+    public static let restricted = DomainWhoisLookupV2ResponseRegistryDataDomainRegistered(rawValue: "restricted")
+
+    /// The values known to this SDK version. The API may return others.
+    public static let allCases: [DomainWhoisLookupV2ResponseRegistryDataDomainRegistered] = [.yes, .no, .restricted]
+
+    public init(from decoder: Decoder) throws {
+        self.rawValue = try decoder.singleValueContainer().decode(String.self)
+    }
+
+    public func encode(to encoder: Encoder) throws -> Void {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }

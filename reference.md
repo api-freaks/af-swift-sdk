@@ -2321,6 +2321,190 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.<a href="/Sources/APIFreaks.swift">emailValidateV2</a>(apiKey: String, format: EmailValidateV2RequestFormat?, request: Requests.EmailValidateV2Request, requestOptions: RequestOptions?) -> EmailValidateV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import APIFreaks
+
+private func main() async throws {
+    let client = APIFreaks()
+
+    _ = try await client.emailValidateV2(
+        apiKey: "apiKey",
+        request: .init(email: "email")
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiKey:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `EmailValidateV2RequestFormat?` — Response format: json or xml. Any other value returns a 406.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.EmailValidateV2Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/Sources/APIFreaks.swift">bulkEmailValidateV2</a>(apiKey: String, format: BulkEmailValidateV2RequestFormat?, request: Requests.BulkEmailValidateV2Request, requestOptions: RequestOptions?) -> BulkEmailValidateV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import APIFreaks
+
+private func main() async throws {
+    let client = APIFreaks()
+
+    _ = try await client.bulkEmailValidateV2(
+        apiKey: "apiKey",
+        request: .init(emailData: [
+            BulkEmailValidateV2RequestEmailDataItem(
+                email: "email"
+            )
+        ])
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiKey:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `BulkEmailValidateV2RequestFormat?` — Response format: json or xml. Any other value returns a 406.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.BulkEmailValidateV2Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.<a href="/Sources/APIFreaks.swift">phoneValidate</a>(apiKey: String, format: PhoneValidateRequestFormat?, request: Requests.PhoneValidateRequest, requestOptions: RequestOptions?) -> PhoneValidateResponse</code></summary>
 <dl>
 <dd>
@@ -4036,6 +4220,318 @@ try await main()
 <dd>
 
 **request:** `Requests.BulkDomainWhoisLookupV2Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/Sources/APIFreaks.swift">domainAvailabilityCheckV2</a>(apiKey: String, format: DomainAvailabilityCheckV2RequestFormat?, domain: String, source: DomainAvailabilityCheckV2RequestSource?, requestOptions: RequestOptions?) -> DomainAvailabilityCheckV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import APIFreaks
+
+private func main() async throws {
+    let client = APIFreaks()
+
+    _ = try await client.domainAvailabilityCheckV2(
+        apiKey: "apiKey",
+        domain: "domain"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiKey:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `DomainAvailabilityCheckV2RequestFormat?` — Format of the response: json or xml.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**domain:** `String` — Domain name to check. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `DomainAvailabilityCheckV2RequestSource?` — Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/Sources/APIFreaks.swift">bulkDomainAvailabilityCheckV2</a>(apiKey: String, format: BulkDomainAvailabilityCheckV2RequestFormat?, source: BulkDomainAvailabilityCheckV2RequestSource?, request: Requests.BulkDomainAvailabilityCheckV2Request, requestOptions: RequestOptions?) -> BulkDomainAvailabilityCheckV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import APIFreaks
+
+private func main() async throws {
+    let client = APIFreaks()
+
+    _ = try await client.bulkDomainAvailabilityCheckV2(
+        apiKey: "apiKey",
+        request: .init(domainNames: [
+            "domainNames"
+        ])
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiKey:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `BulkDomainAvailabilityCheckV2RequestFormat?` — Format of the response: json or xml.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `BulkDomainAvailabilityCheckV2RequestSource?` — Data source: dns (default) or whois. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.BulkDomainAvailabilityCheckV2Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/Sources/APIFreaks.swift">domainAvailabilitySuggestionsV2</a>(apiKey: String, format: DomainAvailabilitySuggestionsV2RequestFormat?, domain: String, source: DomainAvailabilitySuggestionsV2RequestSource?, sug: Bool?, count: Int?, requestOptions: RequestOptions?) -> DomainAvailabilitySuggestionsV2Response</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import APIFreaks
+
+private func main() async throws {
+    let client = APIFreaks()
+
+    _ = try await client.domainAvailabilitySuggestionsV2(
+        apiKey: "apiKey",
+        domain: "domain"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiKey:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `DomainAvailabilitySuggestionsV2RequestFormat?` — Format of the response: json or xml.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**domain:** `String` — Domain name to check and build suggestions from. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `DomainAvailabilitySuggestionsV2RequestSource?` — Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sug:** `Bool?` — Omit it, or send true, to get an array of suggested domains. Any other value (false, 0, an empty string) returns a single result for exactly the given domain.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `Int?` — Number of suggestions, a whole number from 1 to 100. At least 5 are returned for lower values. 0, negative, decimal or non-numeric values and values over 100 return 400.
     
 </dd>
 </dl>
@@ -9042,6 +9538,129 @@ try await main()
 <dd>
 
 **request:** `Requests.BulkScreenshotCaptureRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/Sources/APIFreaks.swift">ocrPredict</a>(apiKey: String, model: OcrPredictRequestModel, url: String?, pageRange: String?, zone: String?, newLine: Int?, request: Requests.OcrPredictRequest, requestOptions: RequestOptions?) -> OcrPredictResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import APIFreaks
+
+private func main() async throws {
+    let client = APIFreaks()
+
+    _ = try await client.ocrPredict(
+        apiKey: "apiKey",
+        model: .ocrV1,
+        request: .init(file: .init(data: Data("".utf8)))
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiKey:** `String` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model:** `OcrPredictRequestModel` — `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**url:** `String?` — URL of the image or PDF to read. Required when no `file` is sent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pageRange:** `String?` — The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**zone:** `String?` — The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**newLine:** `Int?` — Set to 1 to split the text of each file into one string per line.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.OcrPredictRequest` — Multipart form-data request body containing the file to read.
     
 </dd>
 </dl>

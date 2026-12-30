@@ -976,6 +976,80 @@ public final class APIFreaks: Sendable {
         )
     }
 
+    /// Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import APIFreaks
+    ///
+    /// private func main() async throws {
+    ///     let client = APIFreaks()
+    ///
+    ///     _ = try await client.emailValidateV2(
+    ///         apiKey: "apiKey",
+    ///         request: .init(email: "email")
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter apiKey: Your API key
+    /// - Parameter format: Response format: json or xml. Any other value returns a 406.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func emailValidateV2(apiKey: String, format: EmailValidateV2RequestFormat? = nil, request: Requests.EmailValidateV2Request, requestOptions: RequestOptions? = nil) async throws -> EmailValidateV2Response {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v2.0/email-validation/single",
+            queryParams: [
+                "apiKey": .string(apiKey), 
+                "format": format.map { .string($0.rawValue) }
+            ],
+            body: request,
+            requestOptions: requestOptions,
+            responseType: EmailValidateV2Response.self
+        )
+    }
+
+    /// Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import APIFreaks
+    ///
+    /// private func main() async throws {
+    ///     let client = APIFreaks()
+    ///
+    ///     _ = try await client.bulkEmailValidateV2(
+    ///         apiKey: "apiKey",
+    ///         request: .init(emailData: [
+    ///             BulkEmailValidateV2RequestEmailDataItem(
+    ///                 email: "email"
+    ///             )
+    ///         ])
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter apiKey: Your API key
+    /// - Parameter format: Response format: json or xml. Any other value returns a 406.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func bulkEmailValidateV2(apiKey: String, format: BulkEmailValidateV2RequestFormat? = nil, request: Requests.BulkEmailValidateV2Request, requestOptions: RequestOptions? = nil) async throws -> BulkEmailValidateV2Response {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v2.0/email-validation/bulk",
+            queryParams: [
+                "apiKey": .string(apiKey), 
+                "format": format.map { .string($0.rawValue) }
+            ],
+            body: request,
+            requestOptions: requestOptions,
+            responseType: BulkEmailValidateV2Response.self
+        )
+    }
+
     /// Validates a single phone number and returns detailed metadata including carrier, line type, geolocation, time zones, and standardized formats.
     ///
     /// ```swift
@@ -1622,6 +1696,125 @@ public final class APIFreaks: Sendable {
             body: request,
             requestOptions: requestOptions,
             responseType: BulkDomainWhoisLookupV2Response.self
+        )
+    }
+
+    /// The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import APIFreaks
+    ///
+    /// private func main() async throws {
+    ///     let client = APIFreaks()
+    ///
+    ///     _ = try await client.domainAvailabilityCheckV2(
+    ///         apiKey: "apiKey",
+    ///         domain: "domain"
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter apiKey: Your API key
+    /// - Parameter format: Format of the response: json or xml.
+    /// - Parameter domain: Domain name to check. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+    /// - Parameter source: Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func domainAvailabilityCheckV2(apiKey: String, format: DomainAvailabilityCheckV2RequestFormat? = nil, domain: String, source: DomainAvailabilityCheckV2RequestSource? = nil, requestOptions: RequestOptions? = nil) async throws -> DomainAvailabilityCheckV2Response {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/v2.0/domain/availability",
+            queryParams: [
+                "apiKey": .string(apiKey), 
+                "format": format.map { .string($0.rawValue) }, 
+                "domain": .string(domain), 
+                "source": source.map { .string($0.rawValue) }
+            ],
+            requestOptions: requestOptions,
+            responseType: DomainAvailabilityCheckV2Response.self
+        )
+    }
+
+    /// Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import APIFreaks
+    ///
+    /// private func main() async throws {
+    ///     let client = APIFreaks()
+    ///
+    ///     _ = try await client.bulkDomainAvailabilityCheckV2(
+    ///         apiKey: "apiKey",
+    ///         request: .init(domainNames: [
+    ///             "domainNames"
+    ///         ])
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter apiKey: Your API key
+    /// - Parameter format: Format of the response: json or xml.
+    /// - Parameter source: Data source: dns (default) or whois. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func bulkDomainAvailabilityCheckV2(apiKey: String, format: BulkDomainAvailabilityCheckV2RequestFormat? = nil, source: BulkDomainAvailabilityCheckV2RequestSource? = nil, request: Requests.BulkDomainAvailabilityCheckV2Request, requestOptions: RequestOptions? = nil) async throws -> BulkDomainAvailabilityCheckV2Response {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v2.0/domain/availability",
+            queryParams: [
+                "apiKey": .string(apiKey), 
+                "format": format.map { .string($0.rawValue) }, 
+                "source": source.map { .string($0.rawValue) }
+            ],
+            body: request,
+            requestOptions: requestOptions,
+            responseType: BulkDomainAvailabilityCheckV2Response.self
+        )
+    }
+
+    /// The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import APIFreaks
+    ///
+    /// private func main() async throws {
+    ///     let client = APIFreaks()
+    ///
+    ///     _ = try await client.domainAvailabilitySuggestionsV2(
+    ///         apiKey: "apiKey",
+    ///         domain: "domain"
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter apiKey: Your API key
+    /// - Parameter format: Format of the response: json or xml.
+    /// - Parameter domain: Domain name to check and build suggestions from. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+    /// - Parameter source: Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+    /// - Parameter sug: Omit it, or send true, to get an array of suggested domains. Any other value (false, 0, an empty string) returns a single result for exactly the given domain.
+    /// - Parameter count: Number of suggestions, a whole number from 1 to 100. At least 5 are returned for lower values. 0, negative, decimal or non-numeric values and values over 100 return 400.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func domainAvailabilitySuggestionsV2(apiKey: String, format: DomainAvailabilitySuggestionsV2RequestFormat? = nil, domain: String, source: DomainAvailabilitySuggestionsV2RequestSource? = nil, sug: Bool? = nil, count: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> DomainAvailabilitySuggestionsV2Response {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/v2.0/domain/availability/suggestions",
+            queryParams: [
+                "apiKey": .string(apiKey), 
+                "format": format.map { .string($0.rawValue) }, 
+                "domain": .string(domain), 
+                "source": source.map { .string($0.rawValue) }, 
+                "sug": sug.map { .bool($0) }, 
+                "count": count.map { .int($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: DomainAvailabilitySuggestionsV2Response.self
         )
     }
 

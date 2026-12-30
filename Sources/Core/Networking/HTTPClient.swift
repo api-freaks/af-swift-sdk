@@ -110,7 +110,7 @@ final class HTTPClient: Swift.Sendable {
         requestOptions: RequestOptions? = nil
     ) async throws -> Networking.URLRequest {
         // Init with URL
-        let url = buildRequestURL(
+        let url = try buildRequestURL(
             path: path, requestQueryParams: requestQueryParams, requestOptions: requestOptions
         )
         var request = Networking.URLRequest(url: url)
@@ -144,16 +144,51 @@ final class HTTPClient: Swift.Sendable {
         return request
     }
 
+    // Patched (fix_swift_redact_error_url.py, SW-KEYLEAK): URLSession errors carry the full
+    // request URL in userInfo, and this API's key travels in the query string. Returns the same
+    // error with the query removed from those URLs, so logging an SDK error cannot print the key.
+    private static func redactingQuery(_ error: Swift.Error) -> Swift.Error {
+        let nsError = error as Foundation.NSError
+        var userInfo = nsError.userInfo
+        var changed = false
+        for (key, value) in nsError.userInfo {
+            if let url = value as? Foundation.URL,
+                var components = Foundation.URLComponents(url: url, resolvingAgainstBaseURL: false),
+                components.query != nil
+            {
+                components.query = nil
+                if let redacted = components.url {
+                    userInfo[key] = redacted
+                    changed = true
+                }
+            } else if key == Foundation.NSURLErrorFailingURLStringErrorKey,
+                let string = value as? Swift.String,
+                let queryStart = string.firstIndex(of: "?")
+            {
+                userInfo[key] = Swift.String(string[..<queryStart])
+                changed = true
+            } else if key == Foundation.NSUnderlyingErrorKey, let underlying = value as? Swift.Error {
+                userInfo[key] = redactingQuery(underlying) as Foundation.NSError
+                changed = true
+            }
+        }
+        guard changed else { return error }
+        if let urlError = error as? Foundation.URLError {
+            return Foundation.URLError(urlError.code, userInfo: userInfo)
+        }
+        return Foundation.NSError(domain: nsError.domain, code: nsError.code, userInfo: userInfo)
+    }
+
     private func buildRequestURL(
         path: Swift.String,
         requestQueryParams: [Swift.String: QueryParameter?],
         requestOptions: RequestOptions? = nil
-    ) -> URL {
+    ) throws -> URL {
         let endpointURL = "\(clientConfig.baseURL)\(path)"
         guard var components = Foundation.URLComponents(string: endpointURL) else {
-            preconditionFailure(
-                "Invalid URL '\(endpointURL)' - this indicates an unexpected error in the SDK."
-            )
+            // Patched (fix_swift_no_precondition_crash.py): was preconditionFailure, which
+            // terminated the app when the configured base URL was malformed.
+            throw APIFreaksError.invalidURL(endpointURL)
         }
         if !requestQueryParams.isEmpty {
             let baseItems: [Foundation.URLQueryItem] = requestQueryParams.flatMap { key, value -> [Foundation.URLQueryItem] in
@@ -180,9 +215,8 @@ final class HTTPClient: Swift.Sendable {
             }
         }
         guard let url = components.url else {
-            preconditionFailure(
-                "Failed to construct URL from components - this indicates an unexpected error in the SDK."
-            )
+            // Patched (fix_swift_no_precondition_crash.py): was preconditionFailure.
+            throw APIFreaksError.invalidURL(endpointURL)
         }
         return url
     }
@@ -268,9 +302,8 @@ final class HTTPClient: Swift.Sendable {
             do {
                 encodedBody = try jsonEncoder.encode(encodableBody)
             } catch {
-                preconditionFailure(
-                    "Failed to encode request body: \(error) - this indicates an unexpected error in the SDK."
-                )
+                // Patched (fix_swift_no_precondition_crash.py): was preconditionFailure.
+                throw APIFreaksError.encodingError(error)
             }
             if additionalBodyParameters.isEmpty {
                 return encodedBody
@@ -378,7 +411,7 @@ final class HTTPClient: Swift.Sendable {
 
                 // Treat timeouts as a first-class, non-retryable error
                 if let urlError = error as? Foundation.URLError, urlError.code == .timedOut {
-                    clientError = .timeout(error)
+                    clientError = .timeout(Self.redactingQuery(error))
                 } else if let existingClientError = error as? APIFreaksError {
                     clientError = existingClientError
                 } else {
@@ -389,7 +422,7 @@ final class HTTPClient: Swift.Sendable {
                     if let clientError {
                         throw clientError
                     } else {
-                        throw APIFreaksError.networkError(error)
+                        throw APIFreaksError.networkError(Self.redactingQuery(error))
                     }
                 }
                 let delay = Self.initialRetryDelay * pow(2.0, Swift.Double(attempt))

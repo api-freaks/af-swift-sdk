@@ -1,5 +1,25 @@
 import Foundation
 
-public enum DomainDnsReverseResponseReverseDnsRecordsItemDnsRecordsItemPriorityDnsType: String, Codable, Hashable, CaseIterable, Sendable {
-    case mx = "MX"
+// Patched (fix_swift_open_response_enums.py): was a closed `enum DomainDnsReverseResponseReverseDnsRecordsItemDnsRecordsItemPriorityDnsType: String`, which made decoding fail
+// for any value the API adds later. Values outside `allCases` are kept as-is in `rawValue`.
+public struct DomainDnsReverseResponseReverseDnsRecordsItemDnsRecordsItemPriorityDnsType: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
+    public let rawValue: String
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    public static let mx = DomainDnsReverseResponseReverseDnsRecordsItemDnsRecordsItemPriorityDnsType(rawValue: "MX")
+
+    /// The values known to this SDK version. The API may return others.
+    public static let allCases: [DomainDnsReverseResponseReverseDnsRecordsItemDnsRecordsItemPriorityDnsType] = [.mx]
+
+    public init(from decoder: Decoder) throws {
+        self.rawValue = try decoder.singleValueContainer().decode(String.self)
+    }
+
+    public func encode(to encoder: Encoder) throws -> Void {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }

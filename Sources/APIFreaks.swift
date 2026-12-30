@@ -3593,6 +3593,52 @@ public final class APIFreaks: Sendable {
         )
     }
 
+    /// Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import APIFreaks
+    ///
+    /// private func main() async throws {
+    ///     let client = APIFreaks()
+    ///
+    ///     _ = try await client.ocrPredict(
+    ///         apiKey: "apiKey",
+    ///         model: .ocrV1,
+    ///         request: .init(file: .init(data: Data("".utf8)))
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter apiKey: Your API key
+    /// - Parameter model: `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+    /// - Parameter url: URL of the image or PDF to read. Required when no `file` is sent.
+    /// - Parameter pageRange: The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+    /// - Parameter zone: The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+    /// - Parameter newLine: Set to 1 to split the text of each file into one string per line.
+    /// - Parameter request: Multipart form-data request body containing the file to read.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func ocrPredict(apiKey: String, model: OcrPredictRequestModel, url: String? = nil, pageRange: String? = nil, zone: String? = nil, newLine: Int? = nil, request: Requests.OcrPredictRequest = .init(), requestOptions: RequestOptions? = nil) async throws -> OcrPredictResponse {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v1.0/ocr/predict",
+            contentType: .multipartFormData,
+            queryParams: [
+                "apiKey": .string(apiKey), 
+                "model": .string(model.rawValue), 
+                "url": url.map { .string($0) }, 
+                "page_range": pageRange.map { .string($0) }, 
+                "zone": zone.map { .string($0) }, 
+                "new_line": newLine.map { .int($0) }
+            ],
+            body: request.asMultipartFormData(),
+            requestOptions: requestOptions,
+            responseType: OcrPredictResponse.self
+        )
+    }
+
     /// Get live forex rates for all world currencies with customizable update frequency
     ///
     /// ```swift
